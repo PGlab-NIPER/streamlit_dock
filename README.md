@@ -77,11 +77,7 @@ The easiest way to run the application is using the pre-built Docker image.
 Run:
 
 ```bash
-docker run -d --rm \
-  --gpus all \
-  -p 8501:8501 -p 8502:8502 \
-  -v $(pwd):/workspace \
-  --name streamdock ghcr.io/pip700/streamdock:v1.2
+
 
 ```
 
