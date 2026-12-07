@@ -3,8 +3,7 @@ name: Sync Fork with Upstream
 
 on:
   schedule:
-    - cron: "*/1 * * * *"
-
+    - cron: '0 0 * * *'
   workflow_dispatch:
 
 permissions:
@@ -16,8 +15,9 @@ jobs:
 
     steps:
       - name: Sync with original repository
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           gh repo sync PGlab-NIPER/streamlit_dock \
-            --source pip700/streamlit_dock
+            --source ORIGINAL_OWNER/streamlit_dock \
+            --branch main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
